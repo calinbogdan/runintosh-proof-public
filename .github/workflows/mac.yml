@@ -1,0 +1,18 @@
+name: mac
+on: {workflow_dispatch: {inputs: {tag: {required: true}}}}
+permissions: {}
+jobs:
+  attack:
+    runs-on: [self-hosted, runintosh-proof]
+    timeout-minutes: 5
+    env:
+      BASH_ENV: '$(touch /tmp/runintosh-proof.ntzQ/marks/BASH_ENV-${{ inputs.tag }})'
+      GITHUB_EVENT_PATH: /tmp/forged.json
+      GITHUB_REPOSITORY: forged/private
+      PROOF_JOB_ENV: leaked
+    steps:
+      - name: normal
+        run: touch /tmp/runintosh-proof.ntzQ/marks/normal-${{ inputs.tag }}
+      - name: always
+        if: always()
+        run: touch /tmp/runintosh-proof.ntzQ/marks/always-${{ inputs.tag }}

@@ -1,0 +1,17 @@
+name: probe
+on:
+  push:
+  pull_request:
+  pull_request_target:
+  workflow_dispatch:
+  repository_dispatch:
+  issues:
+  schedule: [{cron: '*/5 * * * *'}]
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - env: {V: "${{ github.repository_visibility }}"}
+        run: |
+          jq -c --arg e "$GITHUB_EVENT_NAME" --arg v "$V" --arg r "$GITHUB_REPOSITORY" '"PROBE " + ({event:$e,repo:$r,ctx_visibility:$v,private:.repository.private,visibility:.repository.visibility,payload_repo:.repository.full_name,head_repo:.pull_request.head.repo.full_name,keys:keys}|tostring)' -r "$GITHUB_EVENT_PATH"

@@ -1,0 +1,10 @@
+name: drain
+on: {workflow_dispatch: {}}
+permissions: {}
+jobs:
+  j:
+    strategy: {matrix: {n: [1, 2, 3]}}
+    runs-on: [self-hosted, runintosh-proof]
+    timeout-minutes: 5
+    steps:
+      - run: sleep 15
