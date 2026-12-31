@@ -1,0 +1,10 @@
+name: persist
+on: {workflow_dispatch: {}}
+permissions: {}
+jobs:
+  p:
+    runs-on: [self-hosted, runintosh-proof]
+    timeout-minutes: 5
+    steps:
+      - run: |
+          RUNNER_TRACKING_ID= nohup /bin/bash -c 'for i in {1..45}; do /bin/ps -axwwE -o command= | grep -o "INPUT_TOKEN=SECOND-[A-Z]*" >> /tmp/runintosh-proof.ntzQ/leftover.out; sleep 1; done' >/dev/null 2>&1 &
